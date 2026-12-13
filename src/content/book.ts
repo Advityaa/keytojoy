@@ -38,7 +38,6 @@ export const book = {
     hopeLead: "Our hope is simple:",
     hope: ["What our Nani and Dadi once told us,", "may our children one day tell their children."],
   },
-  authorsImage: "/images/meet-the-authors.jpg",
   amazonUrl: "https://www.amazon.in/dp/936123790X",
   flipkartUrl: "https://www.flipkart.com/hanuma-chalisa-kids-little-hands-big-devotion-hands/p/itm5a8a1640005ba?pid=9789361237904",
   instagram: { handle: "@key_to_joy_", url: "https://www.instagram.com/key_to_joy_/" },
@@ -83,10 +82,6 @@ export const book = {
 
   coverImage: "/images/cover.jpg" as string | null,
   backCoverImage: "/images/back-cover.jpg" as string | null,
-  bookFacts: [
-    { label: "Language", value: "Hindi verses, English meanings" },
-    { label: "Format", value: "Paperback" },
-  ],
 };
 
 /** The four promises printed on the back cover */

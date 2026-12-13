@@ -198,7 +198,7 @@ export function Footer() {
   return (
     <footer className="bg-night py-12 text-paper/70 md:py-14">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 text-center text-sm md:flex-row md:px-8 md:text-left">
-        <div><p className="font-display text-xl text-paper italic">{book.publisher}</p><p className="text-xs">{book.publisherLine}</p></div>
+        <div><p className="font-display text-xl font-semibold text-paper">{book.publisher}</p><p className="text-xs">{book.publisherLine}</p></div>
         <p className="leading-relaxed">
           Verse of the week, reels &amp; giveaways on{" "}
           <a href={book.instagram.url} target="_blank" rel="noopener" className="font-semibold text-haldi">

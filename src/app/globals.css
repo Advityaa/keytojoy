@@ -34,6 +34,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Nothing may widen the page: stops sideways wobble while scrolling on phones */
+  overflow-x: clip;
 }
 
 body {

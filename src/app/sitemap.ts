@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
-      images: [book.authorsImage, ...book.authors.map((a) => a.photo)]
+      images: book.authors.map((a) => a.photo)
         .filter((p): p is string => Boolean(p))
         .map((p) => `${book.siteUrl}${p}`),
     },

@@ -3,7 +3,7 @@ import { Kicker, Reveal } from "../ui";
 
 export function Pillars() {
   return (
-    <section className="mx-auto max-w-6xl px-5 pt-16 sm:pt-24 md:px-8 md:pt-36">
+    <section className="mx-auto max-w-6xl px-5 py-16 sm:py-24 md:px-8 md:py-36">
       <div className="grid gap-8 md:grid-cols-12 md:gap-12">
         <div className="md:col-span-4">
           <Kicker>How it works</Kicker>
