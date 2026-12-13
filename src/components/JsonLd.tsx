@@ -30,10 +30,18 @@ export function JsonLd() {
       description: book.publisherAbout,
       logo: `${url}/icon`,
       ...(sameAs.length ? { sameAs } : {}),
+      address: { "@type": "PostalAddress", addressRegion: "Delhi NCR", addressCountry: "IN" },
       contactPoint: {
         "@type": "ContactPoint",
         telephone: book.whatsappDisplay.replace(/\s/g, ""),
+        email: book.contact.email,
         contactType: "sales",
+        hoursAvailable: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "10:00",
+          closes: "17:00",
+        },
         areaServed: "IN",
         availableLanguage: ["en", "hi"],
       },

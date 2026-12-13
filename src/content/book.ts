@@ -47,9 +47,9 @@ export const book = {
   ages: "4–8",
   // ── Contact page ─────────────────────────────────────────────
   contact: {
-    email: "[hello@keytojoy.in]", // TODO: real email
-    hours: "[Mon–Sat, 10am–7pm IST]", // TODO: confirm
-    location: "[City, India]", // TODO: confirm
+    email: "keytojoy2026@gmail.com",
+    hours: "Mon–Fri, 10am–5pm IST",
+    location: "Delhi NCR, India",
   },
   // ── SEO ──────────────────────────────────────────────────────
   // Google shows ~60 chars of the title and ~155 chars of the description.

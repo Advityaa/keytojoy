@@ -25,16 +25,10 @@ export default function ContactPage() {
   const channels: Channel[] = [
     { label: "WhatsApp", value: book.whatsappDisplay, href: book.whatsappUrl, note: "Fastest way to reach us, for orders and bulk enquiries." },
     { label: "Instagram", value: book.instagram.handle, href: book.instagram.url, note: "Verse of the week, reels and giveaways. DMs open." },
-    {
-      label: "Email",
-      value: book.contact.email,
-      // Becomes a mailto: link once the [placeholder] in content/book.ts is replaced with a real address
-      href: book.contact.email.startsWith("[") ? undefined : `mailto:${book.contact.email}`,
-      note: "For schools, temples, events and press.",
-    },
+    { label: "Email", value: book.contact.email, href: `mailto:${book.contact.email}`, note: "For schools, temples, events and press." },
     { label: "Hours", value: book.contact.hours, note: "We'll get back to you as soon as we can." },
     { label: "Based in", value: book.contact.location, note: `Shipping across India via Amazon and Flipkart.` },
-  ];
+  ].filter((c) => !c.value.startsWith("[")); // rows still holding a [placeholder] in content/book.ts stay hidden
 
   return (
     <>
@@ -62,7 +56,7 @@ export default function ContactPage() {
                       href={c.href}
                       target="_blank"
                       rel="noopener"
-                      className="font-display text-2xl font-medium text-sindoor underline decoration-haldi decoration-2 underline-offset-6 md:text-3xl"
+                      className="font-display text-2xl font-medium break-words text-sindoor underline decoration-haldi decoration-2 underline-offset-6 md:text-3xl"
                     >
                       {c.value}
                     </a>
