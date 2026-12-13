@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "motion/react";
 import { useState } from "react";
@@ -7,27 +8,46 @@ import { book } from "@/content/book";
 import { SunBurst } from "../illustrations";
 import { BuyButton } from "../ui";
 
+const navLinks = [
+  { href: "/#inside", label: "Inside the book" },
+  { href: "/about", label: "About us" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/contact", label: "Contact" },
+];
+
 export function Nav() {
   const { scrollY } = useScroll();
   const [solid, setSolid] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   useMotionValueEvent(scrollY, "change", (y) => setSolid(y > 40));
 
   return (
     <nav
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        solid ? "border-b border-ink/10 bg-paper/85 backdrop-blur-md" : "bg-transparent"
+        solid || menuOpen ? "border-b border-ink/10 bg-paper/95 backdrop-blur-md" : "bg-transparent"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:h-20 md:px-8">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="font-display text-xl font-semibold italic">{book.publisher}</span>
+        <Link href="/" className="flex items-center gap-2.5" onClick={() => setMenuOpen(false)}>
+          {/* 698px source, served at 96px (1x) / 256px (2x+) so it stays sharp on retina phones */}
+          <Image
+            src="/images/logo.png"
+            alt={`${book.publisher} logo`}
+            width={96}
+            height={96}
+            quality={90}
+            priority
+            className="h-11 w-11 drop-shadow-sm md:h-14 md:w-14"
+          />
+          <span className="font-display text-xl font-semibold">{book.publisher}</span>
         </Link>
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-2 md:gap-8">
           <div className="hidden gap-8 text-sm font-semibold md:flex">
-            <Link href="/#inside" className="hover:text-sindoor">Inside the book</Link>
-            <Link href="/about" className="hover:text-sindoor">About us</Link>
-            <Link href="/#faq" className="hover:text-sindoor">FAQ</Link>
-            <Link href="/contact" className="hover:text-sindoor">Contact</Link>
+            {navLinks.map((l) => (
+              <Link key={l.href} href={l.href} className="hover:text-sindoor">
+                {l.label}
+              </Link>
+            ))}
           </div>
           <a
             href={book.amazonUrl}
@@ -37,8 +57,61 @@ export function Nav() {
           >
             Buy now
           </a>
+          {/* Menu button: phones and small tablets only */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className="-mr-2 grid h-11 w-11 place-items-center rounded-full md:hidden"
+          >
+            <span className="relative block h-3.5 w-5" aria-hidden>
+              <span className={`absolute left-0 h-0.5 w-5 rounded bg-ink transition-all duration-300 ${menuOpen ? "top-1.5 rotate-45" : "top-0"}`} />
+              <span className={`absolute top-1.5 left-0 h-0.5 w-5 rounded bg-ink transition-opacity duration-300 ${menuOpen ? "opacity-0" : ""}`} />
+              <span className={`absolute left-0 h-0.5 w-5 rounded bg-ink transition-all duration-300 ${menuOpen ? "top-1.5 -rotate-45" : "top-3"}`} />
+            </span>
+          </button>
         </div>
       </div>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden md:hidden"
+          >
+            <div className="px-5 pt-2 pb-6">
+              <ul className="divide-y divide-ink/10 border-y border-ink/10">
+                {navLinks.map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      onClick={() => setMenuOpen(false)}
+                      className="font-display flex items-center justify-between py-4 text-2xl font-medium"
+                    >
+                      {l.label}
+                      <span className="text-base text-sindoor">→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-5 grid grid-cols-2 gap-3">
+                <a href={book.amazonUrl} target="_blank" rel="noopener" className="rounded-xl bg-sindoor py-3.5 text-center text-sm font-semibold text-paper">
+                  Buy on Amazon
+                </a>
+                <a href={book.flipkartUrl} target="_blank" rel="noopener" className="rounded-xl border-2 border-ink py-3 text-center text-sm font-semibold">
+                  Buy on Flipkart
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }
@@ -76,14 +149,14 @@ export function StickyBuy() {
 
 export function FinalCta() {
   return (
-    <section className="relative overflow-hidden py-32 text-center md:py-44">
+    <section className="relative overflow-hidden py-20 text-center sm:py-32 md:py-44">
       <SunBurst className="absolute top-1/2 left-1/2 w-[900px] max-w-none -translate-x-1/2 -translate-y-1/2 animate-spin-slow opacity-20" rays={36} />
       <div className="relative mx-auto max-w-3xl px-5">
-        <h2 className="font-display text-5xl leading-[1.05] font-medium md:text-7xl">
+        <h2 className="font-display text-[2.6rem] leading-[1.05] font-medium sm:text-5xl md:text-7xl">
           The prayer you grew up with, <span className="italic text-sindoor">now in their little hands.</span>
         </h2>
-        <p className="mt-8 text-lg text-ink-soft">Start tonight. Your future self, and their future self, will thank you.</p>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-5">
+        <p className="mt-6 text-lg text-ink-soft md:mt-8">Start tonight. Your future self, and their future self, will thank you.</p>
+        <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-5 md:mt-10">
           <BuyButton>Order on Amazon</BuyButton>
           <BuyButton store="flipkart" variant="outline">Order on Flipkart</BuyButton>
         </div>
@@ -94,10 +167,10 @@ export function FinalCta() {
 
 export function Footer() {
   return (
-    <footer className="bg-night py-14 text-paper/70">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 text-sm md:flex-row md:px-8">
+    <footer className="bg-night pt-12 pb-32 text-paper/70 md:py-14">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 text-center text-sm md:flex-row md:px-8 md:text-left">
         <div><p className="font-display text-xl text-paper italic">{book.publisher}</p><p className="text-xs">{book.publisherLine}</p></div>
-        <p>
+        <p className="leading-relaxed">
           Verse of the week, reels &amp; giveaways on{" "}
           <a href={book.instagram.url} target="_blank" rel="noopener" className="font-semibold text-haldi">
             Instagram {book.instagram.handle}

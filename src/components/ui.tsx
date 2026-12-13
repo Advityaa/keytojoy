@@ -39,7 +39,7 @@ export function BuyButton({
       href={stores[store].url}
       target="_blank"
       rel="noopener"
-      className={`group inline-flex items-center gap-3 rounded-full px-7 py-4 font-semibold transition-all hover:-translate-y-0.5 active:translate-y-1 ${buyStyles[variant]} ${className}`}
+      className={`group inline-flex w-full items-center justify-center gap-3 rounded-full px-7 py-4 font-semibold sm:w-auto transition-all hover:-translate-y-0.5 active:translate-y-1 ${buyStyles[variant]} ${className}`}
     >
       {children ?? stores[store].label}
       <span className="transition-transform group-hover:translate-x-1">→</span>
@@ -63,7 +63,7 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
 
 export function Kicker({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
-    <p className={`mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.22em] uppercase ${light ? "text-haldi" : "text-sindoor"}`}>
+    <p className={`mb-4 flex items-center gap-3 text-xs md:mb-5 font-semibold tracking-[0.22em] uppercase ${light ? "text-haldi" : "text-sindoor"}`}>
       <span className={`h-px w-8 ${light ? "bg-haldi" : "bg-sindoor"}`} />
       {children}
     </p>

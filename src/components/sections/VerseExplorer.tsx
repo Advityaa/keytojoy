@@ -18,23 +18,23 @@ export function VerseExplorer() {
   }, []);
 
   return (
-    <section id="inside" className="bg-paper-deep py-28 md:py-36">
+    <section id="inside" className="bg-paper-deep py-16 sm:py-24 md:py-36">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="mb-14 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end md:gap-8">
           <div>
             <Kicker>Open the book</Kicker>
-            <h2 className="font-display max-w-xl text-4xl leading-tight font-medium md:text-5xl">
+            <h2 className="font-display max-w-xl text-[2rem] leading-tight font-medium sm:text-4xl md:text-5xl">
               One chaupai. One page. <span className="italic">Everything</span> a child needs to understand it.
             </h2>
           </div>
-          <div role="tablist" className="flex flex-wrap gap-2">
+          <div role="tablist" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
             {verses.map((x, idx) => (
               <button
                 key={x.id}
                 role="tab"
                 aria-selected={idx === i}
                 onClick={() => setI(idx)}
-                className={`rounded-full px-5 py-2.5 text-sm font-semibold transition ${
+                className={`shrink-0 rounded-full px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition md:px-5 ${
                   idx === i ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-white"
                 }`}
               >
@@ -45,7 +45,7 @@ export function VerseExplorer() {
           </div>
         </div>
 
-        <div className="grid items-start gap-12 md:grid-cols-12">
+        <div className="grid items-start gap-8 md:grid-cols-12 md:gap-12">
           {/* the real page */}
           <div className="md:col-span-5">
             <AnimatePresence mode="wait">
@@ -66,7 +66,7 @@ export function VerseExplorer() {
                 </span>
               </motion.button>
             </AnimatePresence>
-            <p className="font-hand mt-5 text-center text-2xl text-ink-soft">page {v.page}, straight from the book</p>
+            <p className="font-hand mt-4 text-center text-xl text-ink-soft md:mt-5 md:text-2xl">page {v.page}, straight from the book</p>
           </div>
 
           {/* anatomy of the page */}
@@ -77,10 +77,10 @@ export function VerseExplorer() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -14 }}
               transition={{ duration: 0.4 }}
-              className="space-y-5 md:col-span-7"
+              className="space-y-3 md:col-span-7 md:space-y-5"
             >
               <Block n="1" label="Read the chaupai">
-                <p className="font-deva text-3xl leading-relaxed whitespace-pre-line text-sindoor">{v.deva}</p>
+                <p className="font-deva text-2xl leading-relaxed whitespace-pre-line text-sindoor md:text-3xl">{v.deva}</p>
               </Block>
 
               <Block n="2" label="A Thought To Treasure">
@@ -104,7 +104,7 @@ export function VerseExplorer() {
                 <Block n="3" label="Parent Corner · Let's talk together">
                   <ul className="space-y-1">
                     {v.parentCorner.map((q) => (
-                      <li key={q} className="font-hand text-[1.7rem] leading-8">“{q}”</li>
+                      <li key={q} className="font-hand text-[1.5rem] leading-7 md:text-[1.7rem] md:leading-8">“{q}”</li>
                     ))}
                   </ul>
                 </Block>
@@ -140,7 +140,7 @@ export function VerseExplorer() {
 
 function Block({ n, label, accent, children }: { n: string; label: string; accent?: boolean; children: React.ReactNode }) {
   return (
-    <div className={`rounded-2xl p-6 md:p-7 ${accent ? "border-2 border-dashed border-haldi bg-haldi-soft/30" : "bg-[#fffaf1]"}`}>
+    <div className={`rounded-2xl p-5 md:p-7 ${accent ? "border-2 border-dashed border-haldi bg-haldi-soft/30" : "bg-[#fffaf1]"}`}>
       <p className="mb-3 flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-sindoor uppercase">
         <span className="font-display grid h-6 w-6 place-items-center rounded-full bg-sindoor text-[11px] text-paper">{n}</span>
         {label}

@@ -8,11 +8,11 @@ import { Kicker } from "../ui";
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="mx-auto max-w-6xl px-5 py-28 md:px-8 md:py-36">
-      <div className="grid gap-12 md:grid-cols-12">
+    <section id="faq" className="mx-auto max-w-6xl px-5 py-16 sm:py-24 md:px-8 md:py-36">
+      <div className="grid gap-6 md:grid-cols-12 md:gap-12">
         <div className="md:col-span-4">
           <Kicker>Good to know</Kicker>
-          <h2 className="font-display text-4xl leading-tight font-medium md:text-5xl">
+          <h2 className="font-display text-[2rem] leading-tight font-medium sm:text-4xl md:text-5xl">
             Questions parents <span className="italic">ask us</span>
           </h2>
         </div>
@@ -22,9 +22,9 @@ export function Faq() {
               <button
                 onClick={() => setOpen(open === i ? null : i)}
                 aria-expanded={open === i}
-                className="flex w-full items-center justify-between gap-6 py-6 text-left"
+                className="flex w-full items-center justify-between gap-4 py-5 text-left md:gap-6 md:py-6"
               >
-                <span className="font-display text-xl font-medium md:text-2xl">{f.q}</span>
+                <span className="font-display text-lg font-medium sm:text-xl md:text-2xl">{f.q}</span>
                 <motion.span animate={{ rotate: open === i ? 45 : 0 }} className="text-3xl leading-none text-sindoor">
                   +
                 </motion.span>
@@ -37,7 +37,7 @@ export function Faq() {
                 className="overflow-hidden"
                 aria-hidden={open !== i}
               >
-                <p className="max-w-2xl pb-7 text-lg text-ink-soft">{f.a}</p>
+                <p className="max-w-2xl pb-6 text-base text-ink-soft sm:text-lg md:pb-7">{f.a}</p>
                 {f.contact && (
                   <div className="-mt-2 flex flex-wrap gap-4 pb-7 font-semibold">
                     <a href={book.whatsappUrl} target="_blank" rel="noopener" className="text-sindoor underline decoration-haldi decoration-2 underline-offset-6">

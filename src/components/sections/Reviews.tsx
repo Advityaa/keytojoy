@@ -5,7 +5,7 @@ import { Kicker, Reveal } from "../ui";
 export function Reviews() {
   if (reviews.length === 0) return null;
   return (
-    <section className="bg-paper-deep py-28">
+    <section className="bg-paper-deep py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <Kicker>From parents</Kicker>
         <div className="grid gap-10 md:grid-cols-3">

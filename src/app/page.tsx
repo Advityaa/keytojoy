@@ -1,5 +1,4 @@
 import { JsonLd } from "@/components/JsonLd";
-import { Author } from "@/components/sections/Author";
 import { FinalCta, Footer, Nav, StickyBuy } from "@/components/sections/Chrome";
 import { Faq } from "@/components/sections/Faq";
 import { Gift } from "@/components/sections/Gift";
@@ -25,7 +24,6 @@ export default function Home() {
         <VerseExplorer />
         <Values />
         <Ritual />
-        <Author />
         <Reviews />
         <Gift />
         <Faq />

@@ -4,7 +4,7 @@ import { Kicker, Reveal } from "../ui";
 
 export function Ritual() {
   return (
-    <section className="relative overflow-hidden bg-night py-28 text-paper md:py-36">
+    <section className="relative overflow-hidden bg-night py-16 sm:py-24 text-paper md:py-36">
       {Array.from({ length: 40 }).map((_, s) => (
         <span
           key={s}
@@ -18,23 +18,23 @@ export function Ritual() {
           }}
         />
       ))}
-      <Moon className="absolute top-14 right-[8%] w-24 md:w-36" />
+      <Moon className="absolute top-8 right-[6%] w-16 sm:w-24 md:top-14 md:right-[8%] md:w-36" />
 
-      <div className="relative mx-auto grid max-w-6xl gap-16 px-5 md:grid-cols-12 md:px-8">
+      <div className="relative mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-12 md:gap-16 md:px-8">
         <div className="md:col-span-5">
           <Kicker light>The bedtime ritual</Kicker>
-          <h2 className="font-display text-4xl leading-tight font-medium md:text-5xl">
+          <h2 className="font-display text-[2rem] leading-tight font-medium sm:text-4xl md:text-5xl">
             Ten minutes that become <span className="italic text-haldi">their favourite</span> part of the day.
           </h2>
           <p className="mt-6 max-w-md text-lg text-paper/70">
             No prep, no screens, no lecture. Just you, your child, and one page.
           </p>
-          <Diya className="mt-12 w-28" />
+          <Diya className="mt-12 hidden w-28 md:block" />
         </div>
 
         <ol className="relative md:col-span-7 md:pt-2">
           {ritual.map((r, i) => (
-            <li key={r.time} className="relative flex gap-5 pb-10 last:pb-0 md:gap-7 md:pb-12">
+            <li key={r.time} className="relative flex gap-4 pb-8 last:pb-0 md:gap-7 md:pb-12">
               {i < ritual.length - 1 && (
                 <span aria-hidden className="absolute top-12 bottom-1 left-5 border-l-2 border-dashed border-haldi/35" />
               )}
@@ -43,7 +43,7 @@ export function Ritual() {
               </span>
               <Reveal delay={i * 0.08} className="min-w-0 pt-0.5">
                 <p className="text-xs font-semibold tracking-[0.2em] text-haldi/80 uppercase tabular-nums">{r.time} pm</p>
-                <h3 className="font-display mt-1 text-2xl font-medium">{r.title}</h3>
+                <h3 className="font-display mt-1 text-xl font-medium md:text-2xl">{r.title}</h3>
                 <p className="mt-2 text-paper/70">{r.body}</p>
               </Reveal>
             </li>

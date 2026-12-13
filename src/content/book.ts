@@ -5,7 +5,7 @@
 
 export const book = {
   title: "Hanuman Chalisa for Kids",
-  tagline: "Little hands, Big Devotion",
+  tagline: "Little Hands, Big Devotion",
   publisher: "Key to Joy",
   publisherLine: "Books for a Kinder, Brighter Tomorrow",
   publisherAbout:
@@ -43,7 +43,7 @@ export const book = {
   instagram: { handle: "@key_to_joy_", url: "https://www.instagram.com/key_to_joy_/" },
   whatsappUrl: "https://wa.me/919717272145",
   whatsappDisplay: "+91 97172 72145",
-  ages: "[4–10]", // TODO: confirm
+  ages: "4–8",
   // ── Contact page ─────────────────────────────────────────────
   contact: {
     email: "[hello@keytojoy.in]", // TODO: real email
@@ -107,10 +107,7 @@ export const verses = [
     deva: "जय हनुमान ज्ञान गुण सागर।",
     thought: "Victory to Hanuman, who is an ocean of wisdom and good qualities.",
     glossary: [] as [string, string][],
-    parentCorner: [
-      "What is something special you love about your family?",
-      "How can you show your family that you care?",
-    ],
+    parentCorner: ["Tell your child one quality you are proud of, and share why it makes you happy."],
     activity: {
       title: "Build Hanuman Ji's Crown!",
       body: "Trace the crown and colour each gem. Every gem is one गुण: दयालु (kind), ज्ञानी (wise), बहादुर (brave), सहायक (helpful)…",
@@ -203,7 +200,7 @@ export const occasions = [
 export const faqs = [
   {
     q: "What age is it for?",
-    a: "[Confirm] Best for ages 4–10. Younger children enjoy the pictures and activities with a parent; older children can read the Hindi and meanings on their own.",
+    a: "Best for ages 4–8. Younger children enjoy the pictures and activities with a parent; older children can read the Hindi and meanings on their own.",
   },
   {
     q: "Which language is it in?",
@@ -211,7 +208,7 @@ export const faqs = [
   },
   {
     q: "Is the full Chalisa included?",
-    a: "[Confirm] Yes. Every chaupai gets its own illustrated page, with meanings, parent-corner questions and an activity.",
+    a: "Yes, the full Hanuman Chalisa is included. Every chaupai gets its own illustrated page, with meanings, parent-corner questions and an activity.",
   },
   {
     q: "What kind of activities are inside?",

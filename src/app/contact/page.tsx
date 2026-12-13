@@ -39,7 +39,7 @@ export default function ContactPage() {
   return (
     <>
       <Nav />
-      <main className="mx-auto min-h-[calc(100svh-9rem)] max-w-6xl px-5 pt-36 pb-28 md:px-8 md:pt-48 md:pb-36">
+      <main className="mx-auto min-h-[calc(100svh-9rem)] max-w-6xl px-5 pt-28 pb-16 sm:pb-24 md:px-8 md:pt-48 md:pb-36">
         <div className="grid gap-16 md:grid-cols-12">
           <header className="md:col-span-5">
             <Kicker>Contact us</Kicker>

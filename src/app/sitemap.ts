@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { book, verses } from "@/content/book";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const images = [book.coverImage, book.backCoverImage, book.authorsImage, ...verses.map((v) => v.image)]
+  const images = [book.coverImage, book.backCoverImage, ...verses.map((v) => v.image)]
     .filter((p): p is string => Boolean(p))
     .map((p) => `${book.siteUrl}${p}`);
 
