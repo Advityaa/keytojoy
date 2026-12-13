@@ -96,17 +96,30 @@ export function JsonLd() {
         },
       ],
     },
-    {
-      "@type": "FAQPage",
-      "@id": `${url}/#faq`,
-      mainEntity: faqs.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: stripTags(f.a) },
-      })),
-    },
   ];
 
-  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+  return <LdScript data={{ "@context": "https://schema.org", "@graph": graph }} />;
+}
+
+/** FAQ markup, rendered only on /faq (Google requires it on the page that shows the questions). */
+export function FaqJsonLd() {
+  return (
+    <LdScript
+      data={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${book.siteUrl}/faq#faq`,
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: stripTags(f.a) },
+        })),
+      }}
+    />
+  );
+}
+
+function LdScript({ data }: { data: object }) {
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
 }

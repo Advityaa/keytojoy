@@ -12,24 +12,25 @@ export const book = {
     "We create meaningful books for children that build values, curiosity and a lifelong love for our culture and stories.",
   siteUrl: "https://www.keytojoy.in",
   isbn: "978-93-6123-790-4",
-  author: "Neha Gupta & Neetika Bansal",
+  author: "Neetika Bansal & Neha Gupta", // Neetika always first
   authors: [
-    {
-      name: "Neha Gupta",
-      lead: "An engineer's logic with a storyteller's soul.",
-      bio: "A DTU and ISB alumna, Neha has worked as a product manager for more than 10 years.",
-      // Headshot: drop the file in public/images/authors/ and set e.g. "/images/authors/neha-gupta.jpg"
-      photo: null as string | null,
-    },
+    // Order matters: Neetika is always listed first
     {
       name: "Neetika Bansal",
       lead: "A creative eye with an analytical mind.",
       bio: "A Computer Science Engineer and CFA Charterholder who loves designing, simplifying and explaining ideas.",
-      photo: null as string | null, // e.g. "/images/authors/neetika-bansal.jpg"
+      // Headshot: drop the file in public/images/authors/ and set e.g. "/images/authors/neetika-bansal.jpg"
+      photo: null as string | null,
+    },
+    {
+      name: "Neha Gupta",
+      lead: "An engineer's logic with a storyteller's soul.",
+      bio: "A DTU and ISB alumna, Neha has worked as a product manager for more than 10 years.",
+      photo: null as string | null, // e.g. "/images/authors/neha-gupta.jpg"
     },
   ],
   authorsAbout:
-    "Neha Gupta and Neetika Bansal are passionate mothers and devotional writers on a shared mission. Blending their love for art and storytelling, they have created this Hanuman Chalisa to make faith-based learning a family joy.",
+    "Neetika Bansal and Neha Gupta are passionate mothers and devotional writers on a shared mission. Blending their love for art and storytelling, they have created this Hanuman Chalisa to make faith-based learning a family joy.",
   authorsClosing: "Together, they are spiritual explorers, guiding the next generation with love.",
   // "A Note from the Heart" page of the book (shown on /about)
   heartNote: {

@@ -49,7 +49,7 @@ export default function AboutPage() {
             Meet the authors
           </h2>
           <div className="grid gap-10 md:grid-cols-2 md:gap-12">
-            {[...book.authors].reverse().map((a, i) => (
+            {book.authors.map((a, i) => (
               <Reveal key={a.name} delay={i * 0.1}>
                 <article className="grid grid-cols-[7.5rem_1fr] items-center gap-x-5 md:block">
                   <AuthorPhoto name={a.name} photo={a.photo} className={i % 2 ? "md:rotate-[1.5deg]" : "md:rotate-[-1.5deg]"} />

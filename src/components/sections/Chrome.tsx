@@ -11,7 +11,7 @@ import { BuyButton } from "../ui";
 const navLinks = [
   { href: "/#inside", label: "Inside the book" },
   { href: "/about", label: "About us" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -213,6 +213,7 @@ export function Footer() {
         <div className="text-center md:text-right">
           <p className="flex justify-center gap-5 font-semibold text-paper md:justify-end">
             <Link href="/about" className="hover:text-haldi">About us</Link>
+            <Link href="/faq" className="hover:text-haldi">FAQ</Link>
             <Link href="/contact" className="hover:text-haldi">Contact</Link>
           </p>
           <p className="mt-2">ISBN {book.isbn} · © {new Date().getFullYear()} {book.publisher}</p>

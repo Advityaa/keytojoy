@@ -8,13 +8,13 @@ import { Kicker } from "../ui";
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="mx-auto max-w-6xl px-5 py-16 sm:py-24 md:px-8 md:py-36">
+    <section id="faq" className="mx-auto max-w-6xl px-5 pt-28 pb-16 sm:pb-24 md:px-8 md:pt-48 md:pb-36">
       <div className="grid gap-6 md:grid-cols-12 md:gap-12">
         <div className="md:col-span-4">
           <Kicker>Good to know</Kicker>
-          <h2 className="font-display text-[2rem] leading-tight font-medium sm:text-4xl md:text-5xl">
-            Questions parents <span className="italic">ask us</span>
-          </h2>
+          <h1 className="font-display text-[2.6rem] leading-[1.05] font-medium tracking-tight sm:text-5xl md:text-6xl">
+            Questions parents <span className="italic text-sindoor">ask us</span>
+          </h1>
         </div>
         <div className="md:col-span-8">
           {faqs.map((f, i) => (
