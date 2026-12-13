@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/JsonLd";
 import { Author } from "@/components/sections/Author";
 import { FinalCta, Footer, Nav, StickyBuy } from "@/components/sections/Chrome";
 import { Faq } from "@/components/sections/Faq";
@@ -14,6 +15,7 @@ import { Worries } from "@/components/sections/Worries";
 export default function Home() {
   return (
     <>
+      <JsonLd />
       <Nav />
       <main>
         <Hero />

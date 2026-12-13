@@ -3,15 +3,45 @@
 import { motion } from "motion/react";
 import { book } from "@/content/book";
 
-export function BuyButton({ children = "Buy on Amazon", className = "" }: { children?: React.ReactNode; className?: string }) {
+const buyStyles = {
+  // Saffron button, for light backgrounds
+  primary:
+    "bg-sindoor text-paper shadow-[0_6px_0_var(--color-sindoor-deep)] hover:shadow-[0_8px_0_var(--color-sindoor-deep)] active:shadow-[0_2px_0_var(--color-sindoor-deep)]",
+  // Cream button, for saffron/dark backgrounds
+  light:
+    "bg-paper text-sindoor shadow-[0_6px_0_var(--color-haldi)] hover:shadow-[0_8px_0_var(--color-haldi)] active:shadow-[0_2px_0_var(--color-haldi)]",
+  // Outlined secondary button, for light backgrounds
+  outline:
+    "border-2 border-ink text-ink shadow-[0_6px_0_var(--color-ink)] hover:shadow-[0_8px_0_var(--color-ink)] active:shadow-[0_2px_0_var(--color-ink)]",
+  // Outlined secondary button, for saffron/dark backgrounds
+  outlineLight:
+    "border-2 border-paper text-paper shadow-[0_6px_0_var(--color-haldi)] hover:shadow-[0_8px_0_var(--color-haldi)] active:shadow-[0_2px_0_var(--color-haldi)]",
+};
+
+const stores = {
+  amazon: { url: book.amazonUrl, label: "Buy on Amazon" },
+  flipkart: { url: book.flipkartUrl, label: "Buy on Flipkart" },
+};
+
+export function BuyButton({
+  children,
+  className = "",
+  variant = "primary",
+  store = "amazon",
+}: {
+  children?: React.ReactNode;
+  className?: string;
+  variant?: keyof typeof buyStyles;
+  store?: keyof typeof stores;
+}) {
   return (
     <a
-      href={book.amazonUrl}
+      href={stores[store].url}
       target="_blank"
       rel="noopener"
-      className={`group inline-flex items-center gap-3 rounded-full bg-sindoor px-7 py-4 font-semibold text-paper shadow-[0_6px_0_var(--color-sindoor-deep)] transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_0_var(--color-sindoor-deep)] active:translate-y-1 active:shadow-[0_2px_0_var(--color-sindoor-deep)] ${className}`}
+      className={`group inline-flex items-center gap-3 rounded-full px-7 py-4 font-semibold transition-all hover:-translate-y-0.5 active:translate-y-1 ${buyStyles[variant]} ${className}`}
     >
-      {children}
+      {children ?? stores[store].label}
       <span className="transition-transform group-hover:translate-x-1">→</span>
     </a>
   );

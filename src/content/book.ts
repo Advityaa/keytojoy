@@ -10,19 +10,82 @@ export const book = {
   publisherLine: "Books for a Kinder, Brighter Tomorrow",
   publisherAbout:
     "We create meaningful books for children that build values, curiosity and a lifelong love for our culture and stories.",
-  siteUrl: "https://www.keytojoy.com",
+  siteUrl: "https://www.keytojoy.in",
   isbn: "978-93-6123-790-4",
-  author: "[Author Name]",
+  author: "Neha Gupta & Neetika Bansal",
+  authors: [
+    {
+      name: "Neha Gupta",
+      lead: "An engineer's logic with a storyteller's soul.",
+      bio: "A DTU and ISB alumna, Neha has worked as a product manager for more than 10 years.",
+      // Headshot: drop the file in public/images/authors/ and set e.g. "/images/authors/neha-gupta.jpg"
+      photo: null as string | null,
+    },
+    {
+      name: "Neetika Bansal",
+      lead: "A creative eye with an analytical mind.",
+      bio: "A Computer Science Engineer and CFA Charterholder who loves designing, simplifying and explaining ideas.",
+      photo: null as string | null, // e.g. "/images/authors/neetika-bansal.jpg"
+    },
+  ],
+  authorsAbout:
+    "Neha Gupta and Neetika Bansal are passionate mothers and devotional writers on a shared mission. Blending their love for art and storytelling, they have created this Hanuman Chalisa to make faith-based learning a family joy.",
+  authorsClosing: "Together, they are spiritual explorers, guiding the next generation with love.",
+  // "A Note from the Heart" page of the book (shown on /about)
+  heartNote: {
+    body: "Many of us first heard the stories of Hanuman Ji, Lord Rama and the Ramayana from our Nani, Dadi, parents and grandparents. These stories were passed down through family conversations, prayers and loving moments—and this book is our way of passing that beautiful tradition forward, in a way children can enjoy, understand and connect with.",
+    hopeLead: "Our hope is simple:",
+    hope: ["What our Nani and Dadi once told us,", "may our children one day tell their children."],
+  },
+  authorsImage: "/images/meet-the-authors.jpg",
   amazonUrl: "https://www.amazon.in/dp/936123790X",
-  instagram: { handle: "@[yourhandle]", url: "https://instagram.com/" },
-  whatsappUrl: "https://wa.me/91XXXXXXXXXX", // TODO
+  flipkartUrl: "https://www.flipkart.com/hanuma-chalisa-kids-little-hands-big-devotion-hands/p/itm5a8a1640005ba?pid=9789361237904",
+  instagram: { handle: "@key_to_joy_", url: "https://www.instagram.com/key_to_joy_/" },
+  whatsappUrl: "https://wa.me/919717272145",
+  whatsappDisplay: "+91 97172 72145",
   ages: "[4–10]", // TODO: confirm
+  // ── Contact page ─────────────────────────────────────────────
+  contact: {
+    email: "[hello@keytojoy.in]", // TODO: real email
+    hours: "[Mon–Sat, 10am–7pm IST]", // TODO: confirm
+    location: "[City, India]", // TODO: confirm
+  },
+  // ── SEO ──────────────────────────────────────────────────────
+  // Google shows ~60 chars of the title and ~155 chars of the description.
+  // Lead with what parents actually type into Google.
+  seoTitle: "Hanuman Chalisa for Kids – Book with Meaning & Activities",
   metaDescription:
-    "Hanuman Chalisa for Kids by Key to Joy: every chaupai with a simple meaning, word-by-word understanding, parent-corner questions and fun activities.",
+    "Illustrated Hanuman Chalisa book for kids: every chaupai in Hindi with simple English meaning, word-by-word explanation, parent questions and fun activities. A meaningful Diwali or birthday gift.",
+  // Phrases parents search for. Used in the keywords meta tag (Bing and other engines still read it) and in structured data.
+  keywords: [
+    "Hanuman Chalisa for kids",
+    "Hanuman Chalisa book for kids",
+    "Hanuman Chalisa for children",
+    "Hanuman Chalisa with meaning for kids",
+    "Hanuman Chalisa in Hindi and English",
+    "Hanuman Chalisa meaning in English",
+    "Hanuman Chalisa activity book",
+    "illustrated Hanuman Chalisa",
+    "how to teach Hanuman Chalisa to kids",
+    "Hanuman books for kids",
+    "Bal Hanuman book",
+    "Hindu books for kids",
+    "Indian mythology books for kids",
+    "Hindi books for kids",
+    "spiritual books for children",
+    "moral values books for kids",
+    "sanskar books for children",
+    "Diwali gift for kids",
+    "return gifts for kids",
+    "gifts for Indian kids abroad",
+  ],
 
   coverImage: "/images/cover.jpg" as string | null,
   backCoverImage: "/images/back-cover.jpg" as string | null,
-  authorPhoto: null as string | null, // e.g. "/images/author.jpg"
+  bookFacts: [
+    { label: "Language", value: "Hindi verses, English meanings" },
+    { label: "Format", value: "Paperback" },
+  ],
 };
 
 /** The four promises printed on the back cover */
@@ -161,6 +224,7 @@ export const faqs = [
   {
     q: "Can we order in bulk?",
     a: "Yes, for schools, temples, satsangs and return gifts. Message us on WhatsApp or Instagram.",
+    contact: true, // shows WhatsApp + Instagram links under the answer
   },
 ];
 

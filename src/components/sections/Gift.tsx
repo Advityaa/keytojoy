@@ -25,15 +25,16 @@ export function Gift() {
               </li>
             ))}
           </ul>
-          <BuyButton className="mt-10 bg-paper !text-sindoor shadow-[0_6px_0_var(--color-haldi)] hover:shadow-[0_8px_0_var(--color-haldi)]">
-            Gift a copy
-          </BuyButton>
+          <div className="mt-10 flex flex-wrap items-center gap-5">
+            <BuyButton variant="light">Gift a copy on Amazon</BuyButton>
+            <BuyButton store="flipkart" variant="outlineLight">Gift on Flipkart</BuyButton>
+          </div>
         </div>
 
         <Reveal className="relative mx-auto h-[380px] w-64 md:col-span-5 md:h-[440px] md:w-72">
           {book.backCoverImage && (
             <div className="absolute top-6 left-10 w-full rotate-[9deg] overflow-hidden rounded-r-xl rounded-l-[4px] shadow-2xl">
-              <Image src={book.backCoverImage} alt="Back cover" width={988} height={1280} />
+              <Image src={book.backCoverImage} alt="Back cover of Hanuman Chalisa for Kids by Key to Joy: Read, Connect, Activities, Understand" width={988} height={1280} />
             </div>
           )}
           <div className="absolute top-0 left-0 w-full -rotate-3">

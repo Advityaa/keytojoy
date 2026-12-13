@@ -1,8 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { useState } from "react";
-import { faqs } from "@/content/book";
+import { book, faqs } from "@/content/book";
 import { Kicker } from "../ui";
 
 export function Faq() {
@@ -29,19 +29,26 @@ export function Faq() {
                   +
                 </motion.span>
               </button>
-              <AnimatePresence initial={false}>
-                {open === i && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="overflow-hidden"
-                  >
-                    <p className="max-w-2xl pb-7 text-lg text-ink-soft">{f.a}</p>
-                  </motion.div>
+              {/* Answers stay in the HTML when closed so search engines can read them. */}
+              <motion.div
+                initial={false}
+                animate={open === i ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                className="overflow-hidden"
+                aria-hidden={open !== i}
+              >
+                <p className="max-w-2xl pb-7 text-lg text-ink-soft">{f.a}</p>
+                {f.contact && (
+                  <div className="-mt-2 flex flex-wrap gap-4 pb-7 font-semibold">
+                    <a href={book.whatsappUrl} target="_blank" rel="noopener" className="text-sindoor underline decoration-haldi decoration-2 underline-offset-6">
+                      WhatsApp {book.whatsappDisplay}
+                    </a>
+                    <a href={book.instagram.url} target="_blank" rel="noopener" className="text-sindoor underline decoration-haldi decoration-2 underline-offset-6">
+                      Instagram {book.instagram.handle}
+                    </a>
+                  </div>
                 )}
-              </AnimatePresence>
+              </motion.div>
             </div>
           ))}
         </div>

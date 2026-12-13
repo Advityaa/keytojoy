@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "motion/react";
 import { useState } from "react";
 import { book } from "@/content/book";
@@ -18,15 +19,15 @@ export function Nav() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:h-20 md:px-8">
-        <a href="#" className="flex items-center gap-2">
-          <SunBurst className="h-8 w-8" />
+        <Link href="/" className="flex items-center gap-2">
           <span className="font-display text-xl font-semibold italic">{book.publisher}</span>
-        </a>
+        </Link>
         <div className="flex items-center gap-8">
           <div className="hidden gap-8 text-sm font-semibold md:flex">
-            <a href="#inside" className="hover:text-sindoor">Inside the book</a>
-            <a href="#author" className="hover:text-sindoor">The author</a>
-            <a href="#faq" className="hover:text-sindoor">FAQ</a>
+            <Link href="/#inside" className="hover:text-sindoor">Inside the book</Link>
+            <Link href="/about" className="hover:text-sindoor">About us</Link>
+            <Link href="/#faq" className="hover:text-sindoor">FAQ</Link>
+            <Link href="/contact" className="hover:text-sindoor">Contact</Link>
           </div>
           <a
             href={book.amazonUrl}
@@ -57,11 +58,16 @@ export function StickyBuy() {
         >
           <p className="text-sm leading-tight">
             <span className="font-display block text-base italic">Hanuman Chalisa for Kids</span>
-            <span className="text-paper/60">on Amazon</span>
+            <span className="text-paper/60">Buy now on</span>
           </p>
-          <a href={book.amazonUrl} target="_blank" rel="noopener" className="rounded-xl bg-sindoor px-5 py-3 text-sm font-semibold">
-            Buy now →
-          </a>
+          <div className="flex gap-2">
+            <a href={book.amazonUrl} target="_blank" rel="noopener" className="rounded-xl bg-sindoor px-4 py-3 text-sm font-semibold">
+              Amazon
+            </a>
+            <a href={book.flipkartUrl} target="_blank" rel="noopener" className="rounded-xl border border-paper/40 px-4 py-3 text-sm font-semibold">
+              Flipkart
+            </a>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>
@@ -77,7 +83,10 @@ export function FinalCta() {
           The prayer you grew up with, <span className="italic text-sindoor">now in their little hands.</span>
         </h2>
         <p className="mt-8 text-lg text-ink-soft">Start tonight. Your future self, and their future self, will thank you.</p>
-        <BuyButton className="mt-10">Order on Amazon</BuyButton>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-5">
+          <BuyButton>Order on Amazon</BuyButton>
+          <BuyButton store="flipkart" variant="outline">Order on Flipkart</BuyButton>
+        </div>
       </div>
     </section>
   );
@@ -93,8 +102,19 @@ export function Footer() {
           <a href={book.instagram.url} target="_blank" rel="noopener" className="font-semibold text-haldi">
             Instagram {book.instagram.handle}
           </a>
+          <br />
+          Orders &amp; bulk enquiries on{" "}
+          <a href={book.whatsappUrl} target="_blank" rel="noopener" className="font-semibold text-haldi">
+            WhatsApp {book.whatsappDisplay}
+          </a>
         </p>
-        <p>ISBN {book.isbn} · © {new Date().getFullYear()} {book.publisher}</p>
+        <div className="text-center md:text-right">
+          <p className="flex justify-center gap-5 font-semibold text-paper md:justify-end">
+            <Link href="/about" className="hover:text-haldi">About us</Link>
+            <Link href="/contact" className="hover:text-haldi">Contact</Link>
+          </p>
+          <p className="mt-2">ISBN {book.isbn} · © {new Date().getFullYear()} {book.publisher}</p>
+        </div>
       </div>
     </footer>
   );

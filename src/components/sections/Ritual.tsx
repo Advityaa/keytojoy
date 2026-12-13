@@ -32,20 +32,21 @@ export function Ritual() {
           <Diya className="mt-12 w-28" />
         </div>
 
-        <ol className="relative md:col-span-7">
-          <div className="absolute top-3 bottom-3 left-[3.25rem] border-l-2 border-dashed border-haldi/40" />
+        <ol className="relative md:col-span-7 md:pt-2">
           {ritual.map((r, i) => (
-            <Reveal key={r.time} delay={i * 0.08}>
-              <li className="relative grid grid-cols-[6.5rem_1fr] gap-4 pb-12 last:pb-0">
-                <span className="font-display relative z-10 w-fit rounded-full bg-night-soft px-3 py-1 text-xl text-haldi tabular-nums">
-                  {r.time}
-                </span>
-                <div>
-                  <h3 className="font-display text-2xl font-medium">{r.title}</h3>
-                  <p className="mt-2 text-paper/70">{r.body}</p>
-                </div>
-              </li>
-            </Reveal>
+            <li key={r.time} className="relative flex gap-5 pb-10 last:pb-0 md:gap-7 md:pb-12">
+              {i < ritual.length - 1 && (
+                <span aria-hidden className="absolute top-12 bottom-1 left-5 border-l-2 border-dashed border-haldi/35" />
+              )}
+              <span className="font-display relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-haldi bg-night-soft text-lg text-haldi">
+                {i + 1}
+              </span>
+              <Reveal delay={i * 0.08} className="min-w-0 pt-0.5">
+                <p className="text-xs font-semibold tracking-[0.2em] text-haldi/80 uppercase tabular-nums">{r.time} pm</p>
+                <h3 className="font-display mt-1 text-2xl font-medium">{r.title}</h3>
+                <p className="mt-2 text-paper/70">{r.body}</p>
+              </Reveal>
+            </li>
           ))}
         </ol>
       </div>

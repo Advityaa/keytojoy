@@ -9,7 +9,7 @@ export function BookCover({ className = "" }: { className?: string }) {
       className={`relative aspect-[988/1280] overflow-hidden rounded-r-xl rounded-l-[4px] shadow-[-18px_28px_50px_-10px_rgba(80,30,10,.45)] ${className}`}
     >
       {book.coverImage ? (
-        <Image src={book.coverImage} alt={`${book.title} cover`} fill className="object-cover" priority />
+        <Image src={book.coverImage} alt={`${book.title} book cover: ${book.tagline}, by ${book.publisher}`} fill className="object-cover" priority />
       ) : (
         <div className="absolute inset-0 flex flex-col items-center bg-sindoor px-6 pt-8 text-center text-paper">
           <div className="absolute inset-3 rounded-md border border-haldi/60" />

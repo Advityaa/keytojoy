@@ -60,7 +60,7 @@ export function VerseExplorer() {
                 className="relative block w-full cursor-zoom-in overflow-hidden rounded-lg bg-white p-2 shadow-[0_30px_60px_-20px_rgba(80,40,10,.45)]"
                 aria-label={`Enlarge page ${v.page}`}
               >
-                <Image src={v.image} alt={`Page ${v.page}, Chaupai ${v.chaupai}`} width={1000} height={1280} className="rounded" />
+                <Image src={v.image} alt={`Hanuman Chalisa for Kids, page ${v.page}: Chaupai ${v.chaupai} "${v.tab}" with meaning and activity`} width={1000} height={1280} className="rounded" />
                 <span className="absolute right-4 bottom-4 rounded-full bg-ink/80 px-3 py-1 text-xs font-semibold text-paper">
                   Tap to enlarge
                 </span>
@@ -129,7 +129,7 @@ export function VerseExplorer() {
             className="fixed inset-0 z-[90] flex cursor-zoom-out items-center justify-center bg-ink/85 p-4 backdrop-blur-sm"
           >
             <motion.div initial={{ scale: 0.92 }} animate={{ scale: 1 }} exit={{ scale: 0.95 }} className="relative h-[90vh] w-full max-w-[700px]">
-              <Image src={v.image} alt={`Page ${v.page}`} fill className="object-contain" sizes="700px" />
+              <Image src={v.image} alt={`Hanuman Chalisa for Kids, page ${v.page}: Chaupai ${v.chaupai} "${v.tab}"`} fill className="object-contain" sizes="700px" />
             </motion.div>
           </motion.div>
         )}

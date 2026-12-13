@@ -21,7 +21,8 @@ export function Hero() {
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-5 md:grid-cols-12 md:px-8">
         <div className="md:col-span-7">
-          <motion.p
+          {/* The h1 carries the search phrase ("Hanuman Chalisa for Kids"); the big headline below is the tagline. */}
+          <motion.h1
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
@@ -29,9 +30,9 @@ export function Hero() {
           >
             <Sparkle className="h-3 w-3 text-haldi" />
             {book.title} · by {book.publisher}
-          </motion.p>
+          </motion.h1>
 
-          <motion.h1
+          <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease }}
@@ -54,7 +55,7 @@ export function Hero() {
                 />
               </svg>
             </span>
-          </motion.h1>
+          </motion.p>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -74,6 +75,7 @@ export function Hero() {
             className="mt-10 flex flex-wrap items-center gap-6"
           >
             <BuyButton>Get your copy on Amazon</BuyButton>
+            <BuyButton store="flipkart" variant="outline">Buy on Flipkart</BuyButton>
             <a href="#inside" className="font-semibold underline decoration-haldi decoration-2 underline-offset-8 hover:text-sindoor">
               See the real pages
             </a>
