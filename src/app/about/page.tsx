@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { AuthorPhoto } from "@/components/AuthorPhoto";
 import { BookCover } from "@/components/BookCover";
-import { FinalCta, Footer, Nav, StickyBuy } from "@/components/sections/Chrome";
+import { FinalCta, Footer, Nav } from "@/components/sections/Chrome";
 import { BuyButton, Kicker, Reveal } from "@/components/ui";
 import { book, pillars } from "@/content/book";
 
@@ -170,7 +170,6 @@ export default function AboutPage() {
         <FinalCta />
       </main>
       <Footer />
-      <StickyBuy />
     </>
   );
 }

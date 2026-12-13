@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { book } from "@/content/book";
 import { SunBurst } from "../illustrations";
 import { BuyButton } from "../ui";
@@ -19,7 +19,24 @@ export function Nav() {
   const { scrollY } = useScroll();
   const [solid, setSolid] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [buyOpen, setBuyOpen] = useState(false);
+  const buyRef = useRef<HTMLDivElement>(null);
   useMotionValueEvent(scrollY, "change", (y) => setSolid(y > 40));
+
+  // Close the store chooser on outside tap/click or Escape
+  useEffect(() => {
+    if (!buyOpen) return;
+    const onDown = (e: PointerEvent) => {
+      if (buyRef.current && !buyRef.current.contains(e.target as Node)) setBuyOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setBuyOpen(false);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [buyOpen]);
 
   return (
     <nav
@@ -49,18 +66,61 @@ export function Nav() {
               </Link>
             ))}
           </div>
-          <a
-            href={book.amazonUrl}
-            target="_blank"
-            rel="noopener"
-            className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition hover:bg-sindoor"
-          >
-            Buy now
-          </a>
+          <div ref={buyRef} className="relative">
+            <button
+              type="button"
+              onClick={() => {
+                setBuyOpen((o) => !o);
+                setMenuOpen(false);
+              }}
+              aria-expanded={buyOpen}
+              aria-haspopup="menu"
+              className="flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition hover:bg-sindoor"
+            >
+              Buy now
+              <svg viewBox="0 0 12 12" className={`h-3 w-3 transition-transform ${buyOpen ? "rotate-180" : ""}`} aria-hidden>
+                <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <AnimatePresence>
+              {buyOpen && (
+                <motion.div
+                  role="menu"
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.15 }}
+                  className="absolute top-full right-0 mt-2 w-56 overflow-hidden rounded-2xl border border-ink/10 bg-paper p-2 shadow-[0_18px_40px_-12px_rgba(60,30,10,.35)]"
+                >
+                  <p className="px-3 pt-1.5 pb-2 text-[11px] font-semibold tracking-[0.18em] text-ink-soft uppercase">Choose a store</p>
+                  {[
+                    { label: "Amazon", url: book.amazonUrl },
+                    { label: "Flipkart", url: book.flipkartUrl },
+                  ].map((st) => (
+                    <a
+                      key={st.label}
+                      role="menuitem"
+                      href={st.url}
+                      target="_blank"
+                      rel="noopener"
+                      onClick={() => setBuyOpen(false)}
+                      className="flex items-center justify-between rounded-xl px-3 py-3 font-semibold transition hover:bg-paper-deep"
+                    >
+                      Buy on {st.label}
+                      <span className="text-sindoor">→</span>
+                    </a>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
           {/* Menu button: phones and small tablets only */}
           <button
             type="button"
-            onClick={() => setMenuOpen((o) => !o)}
+            onClick={() => {
+              setMenuOpen((o) => !o);
+              setBuyOpen(false);
+            }}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -116,37 +176,6 @@ export function Nav() {
   );
 }
 
-export function StickyBuy() {
-  const { scrollY } = useScroll();
-  const [show, setShow] = useState(false);
-  useMotionValueEvent(scrollY, "change", (y) => setShow(y > 700));
-  return (
-    <AnimatePresence>
-      {show && (
-        <motion.div
-          initial={{ y: 100 }}
-          animate={{ y: 0 }}
-          exit={{ y: 100 }}
-          className="fixed inset-x-3 bottom-3 z-50 flex items-center justify-between gap-3 rounded-2xl bg-ink p-3 pl-5 text-paper shadow-2xl md:hidden"
-        >
-          <p className="text-sm leading-tight">
-            <span className="font-display block text-base italic">Hanuman Chalisa for Kids</span>
-            <span className="text-paper/60">Buy now on</span>
-          </p>
-          <div className="flex gap-2">
-            <a href={book.amazonUrl} target="_blank" rel="noopener" className="rounded-xl bg-sindoor px-4 py-3 text-sm font-semibold">
-              Amazon
-            </a>
-            <a href={book.flipkartUrl} target="_blank" rel="noopener" className="rounded-xl border border-paper/40 px-4 py-3 text-sm font-semibold">
-              Flipkart
-            </a>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
-
 export function FinalCta() {
   return (
     <section className="relative overflow-hidden py-20 text-center sm:py-32 md:py-44">
@@ -167,7 +196,7 @@ export function FinalCta() {
 
 export function Footer() {
   return (
-    <footer className="bg-night pt-12 pb-32 text-paper/70 md:py-14">
+    <footer className="bg-night py-12 text-paper/70 md:py-14">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 text-center text-sm md:flex-row md:px-8 md:text-left">
         <div><p className="font-display text-xl text-paper italic">{book.publisher}</p><p className="text-xs">{book.publisherLine}</p></div>
         <p className="leading-relaxed">
