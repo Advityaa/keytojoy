@@ -188,14 +188,6 @@ export const ritual = [
   { time: "8:10", title: "Activity Time", body: "A puzzle, colouring or matching game. Save it for the morning if it's lights-out." },
 ];
 
-export const occasions = [
-  { name: "Birthdays", note: "A thoughtful, memorable gift" },
-  { name: "Diwali gifting", note: "Spread devotion, learning & joy" },
-  { name: "Return gifts", note: "School events & functions" },
-  { name: "Religious occasions", note: "Puja, housewarming, festivals" },
-  { name: "Children & families", note: "Nurtures values and culture" },
-  { name: "Families abroad", note: "Keep the little ones connected to their roots" },
-];
 
 export const faqs = [
   {

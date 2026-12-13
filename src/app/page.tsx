@@ -1,7 +1,6 @@
 import { JsonLd } from "@/components/JsonLd";
 import { FinalCta, Footer, Nav } from "@/components/sections/Chrome";
 import { Faq } from "@/components/sections/Faq";
-import { Gift } from "@/components/sections/Gift";
 import { Hero } from "@/components/sections/Hero";
 import { Marquee } from "@/components/sections/Marquee";
 import { Reviews } from "@/components/sections/Reviews";
@@ -25,7 +24,6 @@ export default function Home() {
         <Values />
         <Ritual />
         <Reviews />
-        <Gift />
         <Faq />
         <FinalCta />
       </main>
