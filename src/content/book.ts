@@ -19,14 +19,14 @@ export const book = {
       name: "Neetika Bansal",
       lead: "A creative eye with an analytical mind.",
       bio: "A Computer Science Engineer and CFA Charterholder who loves designing, simplifying and explaining ideas.",
-      // Headshot: drop the file in public/images/authors/ and set e.g. "/images/authors/neetika-bansal.jpg"
-      photo: null as string | null,
+      // Headshots live in public/images/authors/ (4:5 portrait crops)
+      photo: "/images/authors/neetika-bansal.jpg" as string | null,
     },
     {
       name: "Neha Gupta",
       lead: "An engineer's logic with a storyteller's soul.",
       bio: "A DTU and ISB alumna, Neha has worked as a product manager for more than 10 years.",
-      photo: null as string | null, // e.g. "/images/authors/neha-gupta.jpg"
+      photo: "/images/authors/neha-gupta.jpg" as string | null,
     },
   ],
   authorsAbout:

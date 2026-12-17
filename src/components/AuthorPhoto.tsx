@@ -10,7 +10,7 @@ export function AuthorPhoto({ name, photo, className = "" }: { name: string; pho
   return (
     <div className={`relative aspect-[4/5] overflow-hidden rounded-2xl bg-haldi-soft md:rounded-[2rem] ${className}`}>
       {photo ? (
-        <Image src={photo} alt={`${name}, co-author of Hanuman Chalisa for Kids`} fill sizes="(min-width: 768px) 520px, 160px" className="object-cover" />
+        <Image src={photo} alt={`${name}, co-author of Hanuman Chalisa for Kids`} fill sizes="(min-width: 768px) 360px, 120px" className="object-cover" />
       ) : (
         <div className="absolute inset-0 grid place-items-center" aria-label={`Photo of ${name} coming soon`} role="img">
           <span className="font-display text-4xl font-medium text-sindoor/70 italic md:text-7xl">{initials}</span>

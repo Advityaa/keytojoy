@@ -28,7 +28,7 @@ export function JsonLd() {
       url,
       slogan: book.publisherLine,
       description: book.publisherAbout,
-      logo: `${url}/icon`,
+      logo: `${url}/images/logo.png`,
       ...(sameAs.length ? { sameAs } : {}),
       address: { "@type": "PostalAddress", addressRegion: "Delhi NCR", addressCountry: "IN" },
       contactPoint: {

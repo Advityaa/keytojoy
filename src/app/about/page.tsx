@@ -43,7 +43,7 @@ export default function AboutPage() {
             {book.authors.map((a, i) => (
               <Reveal key={a.name} delay={i * 0.1}>
                 <article className="grid grid-cols-[7.5rem_1fr] items-center gap-x-5 md:block">
-                  <AuthorPhoto name={a.name} photo={a.photo} className={i % 2 ? "md:rotate-[1.5deg]" : "md:rotate-[-1.5deg]"} />
+                  <AuthorPhoto name={a.name} photo={a.photo} className={`md:max-w-[360px] ${i % 2 ? "md:rotate-[1.5deg]" : "md:rotate-[-1.5deg]"}`} />
                   <div>
                     <h3 className="font-hand text-3xl text-sindoor md:mt-8 md:text-4xl">{a.name}</h3>
                     <p className="font-display mt-1 text-lg leading-snug font-medium italic md:mt-2 md:text-2xl">{a.lead}</p>
